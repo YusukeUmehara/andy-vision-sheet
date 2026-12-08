@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ビジョン構築ガイド</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE a guide a new member reads on their first days: warm, plain, speaking to "you"; no manager notes
+   IDEA the Phase 1 railway line: ten stations, a sticky line map that lights the station you are reading
+   PICTURE Andy with his telescope beside the title, the line map, then one card per station
+   COLOUR white ground, warm ink #2F2422, ＆Y red #E60012 for Part A, ink for Part B, wash for the examples
+   TYPE Archivo (wide, heavy) for numbers + Noto Sans JP for text
+   LAYOUT title and the five-step flow on top; a sticky line map; cards with the question left and reasons right; phones stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120e0d);--ink:light-dark(#2F2422,#f3eeed);--sub:light-dark(#756966,#b3a7a4);--line:light-dark(#E4DAD8,#3a302e);--wash:light-dark(#FFEEEC,#2a1615);--soft:light-dark(#FFF9F7,#1b1413);--red:light-dark(#E60012,#ff4b3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.num{font-family:Archivo,"Noto Sans JP",sans-serif;font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;font-weight:900}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.3;margin:0;font-weight:900}
+h3{font-size:13.5px;margin:0 0 8px;color:var(--sub);font-weight:700}
+p{margin:0 0 10px}
+ul{margin:0;padding-left:1.2em} li{margin-bottom:8px}
+.hero{background:var(--bg);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,48px) 0 28px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:24px;align-items:center}
+.top img{width:170px;height:auto}
+.kicker{font-size:13px;color:var(--sub);border-top:4px solid var(--ink);padding-top:10px;margin-bottom:16px}
+.lead{font-size:17.5px;max-width:36em}
+.lead b{color:var(--red)}
+.flow{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.flow li{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;display:flex;flex-direction:column;gap:2px}
+.flow .fn{color:var(--red);font-size:20px;line-height:1}
+.flow b{font-size:15px}
+.flow small{font-size:13px;color:var(--sub);line-height:1.5}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 24px;min-height:48px;margin-top:20px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:760px){.top{grid-template-columns:1fr}.top img{display:none}.flow{grid-template-columns:1fr 1fr}}
+/* sticky line map */
+.map{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.route{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));padding:6px 0 8px}
+.route::before{content:"";position:absolute;left:5%;right:5%;top:22px;height:5px;background:linear-gradient(90deg,var(--red) 0 50%,var(--ink) 50% 100%);border-radius:3px}
+.st{position:relative;text-align:center;color:var(--ink);text-decoration:none;padding:0 2px}
+.st i{display:block;width:26px;height:26px;margin:4px auto 4px;border-radius:50%;background:var(--bg);border:5px solid var(--red)}
+.st.b i{border-color:var(--ink)}
+.st .sn{position:absolute;top:8px;left:0;right:0;font-size:11px;color:var(--red)}
+.st.b .sn{color:var(--ink)}
+.st b{display:block;font-size:12px;line-height:1.3;color:var(--sub);font-weight:500}
+.st.read i{background:var(--red)}.st.b.read i{background:var(--ink)}
+.st.read .sn{color:#fff}.st.b.read .sn{color:var(--bg)}
+.st.cur b{color:var(--ink);font-weight:900}
+.st.cur i{transform:scale(1.18)}
+@media(max-width:760px){.st b{display:none}.route::before{top:18px}}
+/* intro */
+.intro{padding:32px 0 8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink);font-size:13px;white-space:nowrap}
+.nw{white-space:nowrap}
+/* cards */
+.partline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:40px 0 14px;padding:14px 20px;border-radius:12px;color:#fff;background:var(--red)}
+.partline.b{background:var(--ink);color:var(--bg)}
+.partline b{font-size:20px} .partline small{opacity:.85;font-size:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);margin-bottom:18px;border-top:6px solid var(--red)}
+.card.b{border-top-color:var(--ink)}
+.chead{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.big{font-size:clamp(42px,6vw,60px);line-height:.95;color:var(--red);flex:none;min-width:1.15em}
+.card.b .big{color:var(--ink)}
+.part{font-size:12.5px;color:var(--sub);margin:0 0 2px}
+.do{font-size:16px;margin:6px 0 0;font-weight:500}
+.cbody{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.cbody{grid-template-columns:1fr}}
+.qs{border-left:5px solid var(--red);padding-left:16px}
+.card.b .qs{border-color:var(--ink)}
+.qs ul{list-style:none;padding:0}
+.qs li{font-size:17px;font-weight:700;line-height:1.6;margin-bottom:12px}
+.qs .qd{display:block;font-size:14.5px;font-weight:400;color:var(--sub);margin-top:2px}
+.why p{font-size:15.5px} .pit li{font-size:15px}
+.ex{margin-top:18px;background:var(--wash);border-radius:10px;padding:0 18px}
+.card.b .ex{background:var(--soft);border:1px solid var(--line)}
+.ex summary{cursor:pointer;font-weight:700;font-size:15px;padding:12px 0;min-height:44px;list-style:none}
+.ex summary::before{content:"＋ ";color:var(--red)} .ex[open] summary::before{content:"－ "}
+.ex .in{padding-bottom:14px;font-size:14.5px}
+.cfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.read{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+.read input{width:20px;height:20px;accent-color:var(--red)}
+.write{color:var(--red);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.next{margin-left:auto;color:var(--ink);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.after{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px);margin:28px 0 40px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center}
+.after img{width:120px}
+.check{list-style:none;padding:0;columns:2 18em;column-gap:24px;margin-top:10px}
+.check li{break-inside:avoid;font-size:15px;padding-left:1.4em;position:relative}
+.check li::before{content:"□";position:absolute;left:0;color:var(--red)}
+@media(max-width:600px){.after{grid-template-columns:1fr}.after img{width:90px}}
+footer.pf{font-size:13px;color:var(--sub);padding:20px 0 40px}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div class="kicker">＆Y ／ 入社して最初のワーク ／ フェーズ1の前</div>
+<div class="top">
+<div>
+<h1>ビジョン構築ガイド</h1>
+<p class="lead">ここは、あなたが<b>入った時から主役</b>でいるための最初の場所。「なんとなく経営者になりたい」で止めずに、「で、何がしたいの？」を、自分の言葉が出てくるまで続けよう。答えは一つじゃない。あなたのビジョンは、あなたのもの。</p>
+<a class="btn" href="https://yusukeumehara.github.io/andy-vision-sheet/" target="_blank" rel="noopener">ビジョン構築シートを開く ↗</a>
+</div>
+<img src="assets/andy-telescope.webp" alt="望遠鏡をのぞくアンディくん">
+</div>
+<ol class="flow"><li><span class="fn num">1</span><b>このガイドを読む</b><small>Step 1〜10。一気に読まなくていい</small></li><li><span class="fn num">2</span><b>シートに書く</b><small>整えずに雑に。下書きは自動で残る</small></li><li><span class="fn num">3</span><b>初版を出す</b><small>全部そろっていなくても出せる</small></li><li><span class="fn num">4</span><b>上司と壁打ち</b><small>フェーズ1の1週目、Barise P1-05のあとに見直す</small></li><li><span class="fn num">5</span><b>役員に提出</b><small>確定版として出す</small></li></ol>
+</div>
+</header>
+
+<nav class="map" aria-label="ステップの路線図"><div class="wrap"><div class="route"><a class="st a" data-n="1" href="#s1"><i></i><span class="sn num">1</span><b>広げる</b></a><a class="st a" data-n="2" href="#s2"><i></i><span class="sn num">2</span><b>絞る</b></a><a class="st a" data-n="3" href="#s3"><i></i><span class="sn num">3</span><b>なぜ自分か</b></a><a class="st a" data-n="4" href="#s4"><i></i><span class="sn num">4</span><b>一文にする</b></a><a class="st a" data-n="5" href="#s5"><i></i><span class="sn num">5</span><b>叶ったときの自分</b></a><a class="st b" data-n="6" href="#s6"><i></i><span class="sn num">6</span><b>1年後の状態</b></a><a class="st b" data-n="7" href="#s7"><i></i><span class="sn num">7</span><b>売上とビジョンをつなぐ</b></a><a class="st b" data-n="8" href="#s8"><i></i><span class="sn num">8</span><b>数字にする</b></a><a class="st b" data-n="9" href="#s9"><i></i><span class="sn num">9</span><b>状態の青写真</b></a><a class="st b" data-n="10" href="#s10"><i></i><span class="sn num">10</span><b>判断点と切り替え</b></a></div></div></nav>
+
+<main class="wrap">
+<section class="intro grid2">
+<div class="box">
+<h3>はじめに知っておくこと</h3>
+<ul>
+<li>ビジョンは自由に描いていい。正解はない</li>
+<li>1年ロードマップのゴールは、全員同じ「1年後に部下が自走して月1,000万」</li>
+<li>ロードマップは、書き方の型を渡さない。ここにあるのは問いと考え方だけ。書き方は自分で決める</li>
+<li>整えずに、雑に出す。詰まったら、問いの角度を変える。一人で抱えず、上司を壁打ちに使う</li>
+</ul>
+</div>
+<div class="box">
+<h3>書き終えると、手元に残るもの</h3>
+<table><thead><tr><th>項目</th><th>ステップ</th></tr></thead><tbody><tr><td>ビジョン（一言＋説明）</td><td class='nw'>Step 4</td></tr><tr><td>なぜこのビジョンか（なぜ自分か）</td><td class='nw'>Step 3</td></tr><tr><td>My Value is …</td><td class='nw'>Step 4</td></tr><tr><td>叶ったときの自分</td><td class='nw'>Step 5</td></tr><tr><td>1年後の姿</td><td class='nw'>Step 6</td></tr><tr><td>売上とビジョンのつながり</td><td class='nw'>Step 7</td></tr><tr><td>1年後のゴールの数字・四半期ごとの積み上がり・フォーメーション</td><td class='nw'>Step 8</td></tr><tr><td>状態の青写真・ビジョンとのつながり（測り方）</td><td class='nw'>Step 9</td></tr><tr><td>判断点とセンターピン</td><td class='nw'>Step 10</td></tr></tbody></table>
+</div>
+</section>
+
+<div class="partline a"><span class="num">Part A</span><b>ビジョンをつくる</b><small>自分の理想を、人に伝わる言葉にする</small></div><article class="card a" id="s1">
+<header class="chead"><span class="big num">1</span><div><p class="part">Part A・Step 1</p><h2>広げる</h2><p class="do">欲しいものと、手放せないものを、整えずに全部出す</p></div></header>
+<div class="cbody">
+<section class="qs"><h3>自分に聞く問い</h3><ul><li>① 制限がなかったら、何をしたいですか？<span class='qd'>お金・時間・立場・人の目・今の会社の事情を全部外して。仕事以外も含めて、思いつく順に10個以上</span></li><li>② 今日が人生最後の1日だったら、何をしますか？<span class='qd'>誰と会う？ 何をする？ 誰に何を言っておく？ やり残して一番悔しいことは何？</span></li></ul></section>
+<section class="why"><h3>なぜこの問いか</h3><p>①は「欲しいもの」が出る問い、②は「手放せないもの」が出る問い。この2つのズレが、次のステップの材料になる。BariseのP1-05と同じ問い。</p>
+<h3>つまずきやすいところ</h3><ul class="pit"><li>すでに座右の銘や「なりたい姿」を持っている人ほど、答えをそこに寄せてしまう。このステップの間だけは横に置く。最後に同じところへ戻ってくるなら、それが答え合わせになる</li><li>書きながら整理しようとして、手が止まる。分けるのは次のステップでやる</li></ul></section>
+</div>
+<details class="ex"><summary>先輩の見本を見る（梅原の例）</summary><div class="in"><ul><li>① 気の許せる仲間と気兼ねなく遊びに行きたい／全世界の覇者になってみたい／宇宙に行きたい／タワーマンションの高層階に住みたい／高級車がほしい／お金に困らない資産がほしい／有名な芸能人になりたい／部下とバカな遊びをしたい／今の脳みそのまま20代前半に戻りたい（ほか）</li><li>② 部下に会って、今までの感謝を伝えて、抱きしめる。やり残しで一番悔しいのは「ある部下の夢を、まだ叶えられていないこと」（家族に関する答えは省略）</li><li>座右の銘は「一流の教育者」だったが、①に「教育」は1つも出てこなかった。これは悪いことではなく、次で掘る材料になった</li></ul></div></details>
+<footer class="cfoot"><label class="read"><input type="checkbox" data-read="1"> 読んだ</label><a class="write" href="https://yusukeumehara.github.io/andy-vision-sheet/#s1" target="_blank" rel="noopener">シートに書く ↗</a><a class="next" href="#s2">次へ：絞る →</a></footer>
+</article><article class="card a" id="s2">
+<header class="chead"><span class="big num">2</span><div><p class="part">Part A・Step 2</p><h2>絞る</h2><p class="do">出したものを並べて、本当にやりたいことを1つに絞る</p></div></header>
+<div class="cbody">
+<section class="qs"><h3>自分に聞く問い</h3><ul><li>①と②を並べて、②で残ったものと、消えたものは何？</li><li>やり残しに入っているものは何？</li><li>それが叶ったとき、あなた自身は何を感じて、何を手に入れている？</li><li>①で出た「欲しいもの」は、②のための手段？ それとも別に欲しいもの？（別に欲しい、でもいい）</li><li>「一番」「成功」のような大きな言葉が出たら、それは数で一番？ 深さで一番？</li></ul></section>
+<section class="why"><h3>なぜこの問いか</h3><p>②の問いになると、物やお金、注目はほとんど消える。消えたものは「手段」の候補、残ったものは「軸」の候補。一番の材料は「やり残し」。</p>
+<h3>つまずきやすいところ</h3><ul class="pit"><li>やり残しに他人のこと（部下の夢、身近な人の幸せ）が入っている人は、リーダーや教育者に向いた軸を持っている。ただ、そのままだと本人がいないビジョンになる。必ず「そのとき、自分は何を得る？」を自分に返す</li><li>欲（認められたい、お金がほしい）を隠すと、ビジョンが軽くなる。正直に書く。欲は、ビジョンを前に進める燃料になる</li><li>欲と、自分が大事にしている価値観がぶつかっていても、消さない。ぶつかっていると自覚して、自分の言葉で扱えるかどうかで、ビジョンの重さが変わる</li><li>他人の反応（「言ってもらう」「認めてもらう」）がゴールに入っていたら、後で数字にするときに、自分で動かせる指標に置き換える（Step 6）</li></ul></section>
+</div>
+<details class="ex"><summary>先輩の見本を見る（梅原の例）</summary><div class="in"><ul><li>②に残ったのは「大切な人」と「部下」だけ。①の物・お金・注目は全部消えた</li><li>やり残しの「ある部下の夢」は、その部下個人の話ではなく、「自分を信じてついてきてくれた部下の目標・目的を叶えること」だった。それが自分の教育観</li><li>叶ったときに得たいもの：「梅さんのおかげで今の人生がある」と心から言ってもらうこと。承認欲求だと自覚している</li><li>①の物欲も、正直に言うと自己満足（承認欲求・自己肯定感）</li><li>「一番」は、人数ではなく深さで測る</li><li>ぶつかり：大事にしている価値観は「無条件で相手の幸せを願う」なのに、出てきたのは「叶えたうえで、言ってもらいたい」。この矛盾を自覚したうえで、両方残した</li></ul></div></details>
+<footer class="cfoot"><label class="read"><input type="checkbox" data-read="2"> 読んだ</label><a class="write" href="https://yusukeumehara.github.io/andy-vision-sheet/#s2" target="_blank" rel="noopener">シートに書く ↗</a><a class="next" href="#s3">次へ：なぜ自分か →</a></footer>
+</article><article class="card a" id="s3">
+<header class="chead"><span class="big num">3</span><div><p class="part">Part A・Step 3</p><h2>なぜ自分か</h2><p class="do">それをやるのが、なぜ「あなた」なのかを見つける</p></div></header>
+<div class="cbody">
+<section class="qs"><h3>自分に聞く問い</h3><ul><li>A 過去：「自分はこれに向いている」と判断した場面は？ そのとき、何を見て、何を感じた？</li><li>B 昔の自分：一番しんどかった時期はいつ？ そのとき、誰に何をしてほしかった？ 実際にそれをしてくれる人はいた？</li><li>C 怒り：見ていて腹が立つこと、許せないことは？</li><li>D 逆から：あなたがいなかったら、今あなたの周りにいる人はどうなっていた？ 他の人と違うやり方で、あなたがしてきたことは？</li></ul></section>
+<section class="why"><h3>なぜこの問いか</h3><p>一番詰まるステップ。ここが、ビジョンを人に語るときの「なぜ、あなたが？」への答えになる。4つ全部に答えなくていい。刺さるものを1〜2個選ぶ。</p>
+<h3>つまずきやすいところ</h3><ul class="pit"><li>「求められているから」「得意だから」は、受け身や後付けの答えになりやすい。「求められなくなったら、やめるの？」で崩れる。否定せずに「なぜ求められるのか」に変えて掘る</li><li>角度を選んでも答えが出ないときは、問いを場面まで細かくする（いつ・誰に・何を）。抽象的な問いには、抽象的な答えしか返ってこない</li><li>「気がする」「つもり」が続いたら、事実を1つ添える（相手が実際に言った言葉、前にはなかった行動など）。人に語るとき、説得力は事実が1つあるかどうかで決まる</li></ul></section>
+</div>
+<details class="ex"><summary>先輩の見本を見る（梅原の例）</summary><div class="in"><ul><li>最初の答えは「まだ言語化できていない。強いて言うなら、求められているから」</li><li>BとDを選んで、場面まで細かくした。一番しんどかったのは個人事業主の時代。プライドからメンターをつけず、稼ぐスキルややり方、考え方を教えてくれて、厳しく育ててくれる存在を作れなかった（作りにいこうとすらしていなかった）</li><li>今の部下には、時間を共有し、徹底して1on1をしてきた。本音を引き出して、正面からぶつかり、考え方や価値観を少しずつ変えてきた。仕事のパートナーではなく、人生単位で必要とされる存在であろうとしてきた</li><li>壁打ち役の仮説は「メンターがいなかった」だったが、本人が「作れなかった」と言い直した。原因を自分に置いたことで、届けたい相手が「自分から助けを求められない人」にはっきりした</li></ul></div></details>
+<footer class="cfoot"><label class="read"><input type="checkbox" data-read="3"> 読んだ</label><a class="write" href="https://yusukeumehara.github.io/andy-vision-sheet/#s3" target="_blank" rel="noopener">シートに書く ↗</a><a class="next" href="#s4">次へ：一文にする →</a></footer>
+</article><article class="card a" id="s4">
+<header class="chead"><span class="big num">4</span><div><p class="part">Part A・Step 4</p><h2>一文にする</h2><p class="do">人に語れる一文にする</p></div></header>
+<div class="cbody">
+<section class="qs"><h3>自分に聞く問い</h3><ul><li>「〔誰〕の〔何〕を、〔どうやって〕叶える。なぜなら〔原体験〕だから」を、自分の言葉で書く（この骨組みは使っても、無視してもいい）</li><li>覚えてもらう「一言」と、なぜ・どうやってを話す「説明」の2段にする</li><li>My Value is …（一番大事にしている価値観を一言で）</li></ul></section>
+<section class="why"><h3>なぜこの問いか</h3><p>ビジョンは、人に語って初めて仲間が集まる。長いと覚えてもらえない。短いだけだと伝わらない。だから2段にする。</p>
+<h3>つまずきやすいところ</h3><ul class="pit"><li>直すときは4つを見る。① 一言になっているか（段落になっていないか）② 対象の範囲が、文の途中で変わっていないか ③ 原体験が、言い直す前の言い方に戻っていないか ④ 普段やっていることより、小さく書いていないか</li><li>欲（承認欲求など）は消さずに「自分用」に残す。「語る用」では、聞く人にまっすぐ届く言い方にする</li></ul></section>
+</div>
+<details class="ex"><summary>先輩の見本を見る（梅原の例）</summary><div class="in"><ul><li>語る用（一言）：自分の元に来てくれた人の「やりたい」を見つけ、育て、叶える、&quot;孝行&quot;の教育者になる。</li><li>語る用（説明）：親の「やりたい」を叶えるのが親孝行なら、部下の「やりたい」を叶えるのは部下孝行。自分はビジネス人生のなかで、プライドからメンターを作れなかった。作りにいこうとすらしていなかった。そして、その間は成長できなかった。だから、自分の元に来てくれた人には、同じ思いをさせない。自分が教育者として一流になり、その人の人生の大きなきっかけになる。そして、「おかげさまで」と言ってもらえる人生にしたい。</li><li>自分用（追加分）：「おかげさまで」と言ってもらえることが、自分の存在価値と承認欲求につながっている。「一流」は深さで測る</li><li>直した跡：初稿は段落になっていて、「関わった人」と「自分の元に来てくれた人」が混ざり、原体験が「メンターがいなくて」に戻り、「やりたいを叶える」だけで普段の動き（見つけて、育てる）より小さかった。4つとも直した</li></ul></div></details>
+<footer class="cfoot"><label class="read"><input type="checkbox" data-read="4"> 読んだ</label><a class="write" href="https://yusukeumehara.github.io/andy-vision-sheet/#s4" target="_blank" rel="noopener">シートに書く ↗</a><a class="next" href="#s5">次へ：叶ったときの自分 →</a></footer>
+</article><article class="card a" id="s5">
+<header class="chead"><span class="big num">5</span><div><p class="part">Part A・Step 5</p><h2>叶ったときの自分</h2><p class="do">叶ったときの自分を、場面で描く</p></div></header>
+<div class="cbody">
+<section class="qs"><h3>自分に聞く問い</h3><ul><li>ビジョンが叶った場面を1つ思い浮かべて、次の7つで書く</li><li>1 場面：いつ、どこで、誰といるときに起きている？</li><li>2 感情：どんな気持ち？ 一語ではなく、混ざっているものを全部</li><li>3 体：体のどこで感じている？（胸、肩、呼吸、目の奥など）</li><li>4 心のセリフ：心の中で、自分に何と言っている？</li><li>5 消えたもの：今はあって、そのときには消えているものは？（焦り、不安、引け目など）</li><li>6 行動：そのあと、何をしたくなっている？ 誰に連絡している？</li><li>7 次の欲：満たされたあと、次に何が欲しくなっている？</li></ul></section>
+<section class="why"><h3>なぜこの問いか</h3><p>数字だけのロードマップは、走っている途中で「何のためか」が見えなくなる。叶ったときの自分の状態まで描けていると、苦しいときにここへ戻ってこられる。</p>
+<h3>つまずきやすいところ</h3><ul class="pit"><li>ビジョンの要素を全部浅く書くより、一番の軸を1つ深く書く。1つ深く書けると、残りはその型で早く進む</li><li>承認が軸にある人は、7番を必ず書く。承認は、満たされた瞬間に次を欲しくなる性質がある。そこを自覚しているかどうかで、叶ったあとに「まだ足りない」で走り続けるのか、ちゃんと受け取ってから次に行けるのかが変わる</li><li>解像度の目安。低い：「達成して嬉しい」。高い：「発表のあと、廊下に出たら手が少し震えていた。嬉しいより先に『終わった』が来て、遅れて、ずっと引っかかっていた『自分には無理かも』が消えているのに気づいた」</li></ul></section>
+</div>
+<details class="ex"><summary>先輩の見本を見る（梅原の例）</summary><div class="in"><p>見本は空けている（梅原も取り組み中）。</p></div></details>
+<footer class="cfoot"><label class="read"><input type="checkbox" data-read="5"> 読んだ</label><a class="write" href="https://yusukeumehara.github.io/andy-vision-sheet/#s5" target="_blank" rel="noopener">シートに書く ↗</a><a class="next" href="#s6">次へ：1年後の状態 →</a></footer>
+</article><div class="partline b"><span class="num">Part B</span><b>1年ロードマップにつなぐ</b><small>ここは問いと考え方だけ。書き方・形式は自分で決める</small></div><article class="card b" id="s6">
+<header class="chead"><span class="big num">6</span><div><p class="part">Part B・Step 6</p><h2>1年後の状態</h2><p class="do">1年後、何が起きていればビジョンに向かっていると言えるかを決める</p></div></header>
+<div class="cbody">
+<section class="qs"><h3>自分に聞く問い</h3><ul><li>1年後、ビジョンの要素ごとに、何が起きていれば「ビジョンに向かっている」と言える？</li><li>それは事実で確認できる？（「〇〇と言われている」ではなく「〇〇が達成されている」）</li></ul></section>
+<section class="why"><h3>なぜこの問いか</h3><p>ビジョンは10年単位、ロードマップは1年単位。そのままつなぐと、間がぽっかり空く。「1年後に何が起きていれば前に進んでいると言えるか」が、その間の橋になる。</p>
+<h3>つまずきやすいところ</h3><ul class="pit"><li>他人の反応や、他人が決めること（ポジション・権限）が入っていたら、自分でコントロールできる形に書き換える。そのままKGIにすると、どれだけやり切っても達成できないことがある</li></ul></section>
+</div>
+<details class="ex"><summary>先輩の見本を見る（梅原の例）</summary><div class="in"><ul><li>部下孝行：「やりたい」が叶った部下が1名、叶いつつある部下が3名</li><li>チャンスを渡す器：自分の管轄で、自走する月1,000万のチームが3本</li><li>自分の立ち位置：顧客と接点を持つ現場には出ず、統括のみ</li><li>最初は「自分の存在が大きいと言われている状態」も書いていた → 相手の心はコントロールできないので、「叶った人の数」で測る形に置き換えた</li></ul></div></details>
+<footer class="cfoot"><label class="read"><input type="checkbox" data-read="6"> 読んだ</label><a class="write" href="https://yusukeumehara.github.io/andy-vision-sheet/#s6" target="_blank" rel="noopener">シートに書く ↗</a><a class="next" href="#s7">次へ：売上とビジョンをつなぐ →</a></footer>
+</article><article class="card b" id="s7">
+<header class="chead"><span class="big num">7</span><div><p class="part">Part B・Step 7</p><h2>売上とビジョンをつなぐ</h2><p class="do">売上を、ノルマではなく自分のビジョンの言葉でつなぐ</p></div></header>
+<div class="cbody">
+<section class="qs"><h3>自分に聞く問い</h3><ul><li>あなたのビジョンの中で、売上が必要になる言葉はどれ？</li><li>その売上があると、あなたは誰に、何を渡せるようになる？</li></ul></section>
+<section class="why"><h3>なぜこの問いか</h3><p>ロードマップの基準は全員「1年後に部下が自走して月1,000万」。ここを「会社に言われた数字」のまま走ると、ノルマになる。自分のビジョンの中から、売上とつながる言葉を探す。</p>
+<h3>つまずきやすいところ</h3><ul class="pit"><li>外から持ってきた理屈（「会社のため」「稼げるから」）でつなぐと、ノルマに聞こえる。つなぐ言葉は、必ず自分のビジョンの中から探す</li><li>自走の定義：自分が顧客と接点を持つ現場に出ずに、マネジメントとチーム運営をメインにしながら、チームで月1,000万が上がっている状態</li></ul></section>
+</div>
+<details class="ex"><summary>先輩の見本を見る（梅原の例）</summary><div class="in"><ul><li>ビジョンの中の「人にきっかけやチャンスを与えられるようになる」 → チャンスを渡すには、チーム・事業・お金という器が要る → 売上は、その器の大きさ</li><li>さらに、器を「渡せたリーダーの席の数（＝チームの数）」で測ると、ビジョンとセンターピンが同じものになった。売上を、ビジョンの言葉で語れるようになる</li></ul></div></details>
+<footer class="cfoot"><label class="read"><input type="checkbox" data-read="7"> 読んだ</label><a class="write" href="https://yusukeumehara.github.io/andy-vision-sheet/#s7" target="_blank" rel="noopener">シートに書く ↗</a><a class="next" href="#s8">次へ：数字にする →</a></footer>
+</article><article class="card b" id="s8">
+<header class="chead"><span class="big num">8</span><div><p class="part">Part B・Step 8</p><h2>数字にする</h2><p class="do">1年後の月1,000万を、1チームの1年に分解する</p></div></header>
+<div class="cbody">
+<section class="qs"><h3>自分に聞く問い</h3><ul><li>1年後の月1,000万を、1チームの完成形（人数・役割）に分解すると？</li><li>そのチームは、いつ立ち上げて、四半期ごとにどう育つ？</li><li>今との差（足りない人）は何人？ それをどう集める？</li></ul></section>
+<section class="why"><h3>なぜこの問いか</h3><p>全体の数字だけでは、何をすればいいかが見えない。最小単位（1チーム・1人）の1年を先に作れば、全体はそれを時期をずらして並べたものになる。</p>
+<h3>つまずきやすいところ</h3><ul class="pit"><li>単位をそろえる（月か年か、売上か利益か）。1年後の状態を書くと、ほぼ必ず混ざる</li><li>合計と内訳を足し算して、合っているか確かめる</li><li>自分でコントロールできない数字（他チームの売上など）は、KGIから外して「前提」の行に置く</li><li>完成形は2:6:2を入れて書く。全員が戦力になる前提で書くと、人数を少なく見積もる</li><li>2:6:2を入れた平均の生産性が、今の実感値と合っているかを見る。合っていれば、勝負は生産性ではなく、人数をそろえて残すこと</li><li>いつまでに始めないと間に合わないかを逆算する。1チームが自走するまでには約12ヶ月かかる</li><li>全部残る前提で引かない。残る数から、始める数を逆算する（定着率）</li><li>最初の4〜5ヶ月は、リーダー自身が営業の主力になる。リーダーの条件は「自分で月300万を売れること」</li></ul></section>
+</div>
+<details class="ex"><summary>先輩の見本を見る（梅原の例）</summary><div class="in"><ul><li>1チームの完成形：リーダー1（顧客接点ゼロ）＋営業5名（うち月300万を上げるのが2〜3名）＋集客10名（月10アポを出すのが5名前後）＝16名。月50アポ → 着座 約34 → 成約50%で約17契約 → 単価60万で月1,000万</li><li>育ち方：立ち上げ（0〜3ヶ月）リーダーが自ら営業＋集客3〜4で300万 → 成長（3〜6ヶ月）営業2・集客6で600万 → 完成手前（6〜9ヶ月）営業4・集客8で900万 → 自走（9〜12ヶ月）営業5・集客10で1,000万</li><li>平均すると営業1人200万・集客1人5アポで、今の実感値とほぼ同じ。最初に理想で書いた完成形は7〜9人だったが、2:6:2を入れると16人になった</li><li>定着率6割で、1チームあたり年25人前後の採用が要る</li><li>※ 数字は2026年11月時点の＆Yの実感値。配属業務や時期で変わるので、上司と確かめる</li></ul></div></details>
+<footer class="cfoot"><label class="read"><input type="checkbox" data-read="8"> 読んだ</label><a class="write" href="https://yusukeumehara.github.io/andy-vision-sheet/#s8" target="_blank" rel="noopener">シートに書く ↗</a><a class="next" href="#s9">次へ：状態の青写真 →</a></footer>
+</article><article class="card b" id="s9">
+<header class="chead"><span class="big num">9</span><div><p class="part">Part B・Step 9</p><h2>状態の青写真</h2><p class="do">四半期ごとに、自分が何をしていて何ができるようになっているかを描く</p></div></header>
+<div class="cbody">
+<section class="qs"><h3>自分に聞く問い</h3><ul><li>四半期ごとに：1週間の時間をどう使っている？（割合で）</li><li>周りの景色は？（チームはどう動いている？）</li><li>自分は何をしていて、何をしていない？</li><li>何ができるようになっている？（成長実感）</li><li>ビジョンでは、どこが前に進んでいる？ それぞれ、何で測る？</li></ul></section>
+<section class="why"><h3>なぜこの問いか</h3><p>数字だけのロードマップは、「何をしている人か」が見えない。四半期ごとの自分の姿が描けていると、今やっていることがビジョンのどこにつながっているかが分かる。</p>
+<h3>つまずきやすいところ</h3><ul class="pit"><li>成長実感は、上司がたたき台を出しても、最後は必ず自分の言葉に置き換える</li><li>時間の割合を数字で出す。複数のことを抱える人は、ここで初めて「時間が足りない」ことに気づく</li><li>測り方を決める。測らないもの（結果としてついてくるもの）も、「測らない」と決めておく</li></ul></section>
+</div>
+<details class="ex"><summary>先輩の見本を見る（梅原の例）</summary><div class="in"><ul><li>Q1 種をまく：採用と立ち上げに全振り。成長実感は「採用と立ち上げを、同時に回せる」</li><li>Q2 手を離し始める：渡したチームを、リーダーが自分で回し始める。「自分が現場に出なくても、数字が立つ」</li><li>Q3 任せて、次を起こす：1on1の相手が、メンバーからリーダーに変わる。「意思決定を言語化して、任せ切れる」</li><li>Q4 統括する：自分が現場にいなくても、チームが毎月1,000万を出している。「自分が育てた人が、次の人を育てている」</li><li>測り方：部下孝行＝叶った人の数／チャンスを渡す器＝渡せたリーダーの席の数／一流の教育者＝自分が育てたリーダーが、また育てた人の数／「おかげさまで」＝測らない（ほかをやり切った結果）</li></ul></div></details>
+<footer class="cfoot"><label class="read"><input type="checkbox" data-read="9"> 読んだ</label><a class="write" href="https://yusukeumehara.github.io/andy-vision-sheet/#s9" target="_blank" rel="noopener">シートに書く ↗</a><a class="next" href="#s10">次へ：判断点と切り替え →</a></footer>
+</article><article class="card b" id="s10">
+<header class="chead"><span class="big num">10</span><div><p class="part">Part B・Step 10</p><h2>判断点と切り替え</h2><p class="do">崩れたときにどうするかを、先に決めておく</p></div></header>
+<div class="cbody">
+<section class="qs"><h3>自分に聞く問い</h3><ul><li>いつ、何が起きていなければ、計画を切り替える？</li><li>切り替えたら、どうする？</li><li>それが崩れると、ほかの数字が全部崩れるもの（センターピン）はどれ？</li></ul></section>
+<section class="why"><h3>なぜこの問いか</h3><p>計画は仮説。目標がきついときは、目標を下げるのではなく、判断点と切り替え先を先に決めておく。そうすれば、崩れたときに迷わず次に行ける。</p>
+<h3>つまずきやすいところ</h3><ul class="pit"><li>判断点は「いつ」と「何が」をセットで書く（「様子を見て」は判断点ではない）</li><li>ロードマップは走りながら書き換えてよい。何もなく走ることを良しとしないだけ</li></ul></section>
+</div>
+<details class="ex"><summary>先輩の見本を見る（梅原の例）</summary><div class="in"><ul><li>1月末に新しいリーダーが2人立っていなければ、自走チームを3本から2本＋育成中のチームに切り替える</li><li>9ヶ月目に月300万を上げる営業が2名いなければ、リーダーが現場に戻る</li><li>センターピン：リーダーの数（チームの数は、リーダーの数を超えられない）</li></ul></div></details>
+<footer class="cfoot"><label class="read"><input type="checkbox" data-read="10"> 読んだ</label><a class="write" href="https://yusukeumehara.github.io/andy-vision-sheet/#s10" target="_blank" rel="noopener">シートに書く ↗</a><a class="next" href="#after">書き終えたら →</a></footer>
+</article>
+
+<section class="after" id="after">
+<img src="assets/andy-salute.webp" alt="敬礼するアンディくん">
+<div>
+<h2>書き終えたら</h2>
+<p style="margin-top:8px">まずは初版を出そう。全部そろっていなくても大丈夫。次は上司との壁打ちで、自分のビジョンを自分の言葉で語ってみよう。</p>
+<h3 style="margin-top:14px">出す前に、入っているか確かめる項目</h3>
+<ul class="check"><li>ビジョン（一言＋説明）</li><li>なぜ自分か（原体験が場面で書けている）</li><li>My Value is …</li><li>叶ったときの自分（少なくとも、場面・感情・心のセリフ・次の欲）</li><li>1年後の状態（ビジョンの要素ごと、事実で確認できる形）</li><li>売上とビジョンのつながり（自分のビジョンの中の言葉で）</li><li>1年後のゴールの数字（部下が自走して月1,000万）と、四半期ごとの数字</li><li>フォーメーション（1チームの完成形、今との差、どう集めるか）</li><li>状態の青写真（四半期ごと）とビジョンとのつながり（測り方）</li><li>判断点とセンターピン</li></ul>
+<a class="btn" href="https://yusukeumehara.github.io/andy-vision-sheet/" target="_blank" rel="noopener">ビジョン構築シートを開く ↗</a>
+</div>
+</section>
+<footer class="pf">見本は、CHROの梅原が2026年11月に自分で同じワークをやったときの記録から取っています（一部を省略）。「読んだ」の印は、このブラウザにだけ残ります。</footer>
+</main>
+
+<script>
+{
+const KEY = "andy-vision-guide-read";
+let read = {};
+try { read = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const paint = () => document.querySelectorAll(".st").forEach((s) => s.classList.toggle("read", !!read[s.dataset.n]));
+document.querySelectorAll("input[data-read]").forEach((c) => {
+  c.checked = !!read[c.dataset.read];
+  c.addEventListener("change", () => { read[c.dataset.read] = c.checked; try { localStorage.setItem(KEY, JSON.stringify(read)); } catch (e) {} paint(); });
+});
+paint();
+const io = new IntersectionObserver((ents) => {
+  ents.forEach((en) => {
+    if (en.isIntersecting) {
+      const n = en.target.id.slice(1);
+      document.querySelectorAll(".st").forEach((s) => s.classList.toggle("cur", s.dataset.n === n));
+    }
+  });
+}, { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll(".card").forEach((c) => io.observe(c));
+}
+</script>
+</body>
+</html>
