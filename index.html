@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ビジョン構築シート</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE a workbook a new member fills in over a few days, calm and encouraging, with the reasons one tap away
+   IDEA the Phase 1 railway line again: ten stations, each lights up when that step is filled in
+   PICTURE the route line at the top doubles as progress; Andy with his telescope beside the title
+   COLOUR white ground, warm ink #2F2422, ＆Y red #E60012 for Part A, ink for Part B, wash for hints
+   TYPE Archivo (wide, heavy) for numbers + Noto Sans JP for text, 16px inputs
+   LAYOUT one calm column of fields per step, hints folded above them, a sticky bar with progress and submit */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120e0d);--ink:light-dark(#2F2422,#f3eeed);--sub:light-dark(#756966,#b3a7a4);--line:light-dark(#E4DAD8,#3a302e);--wash:light-dark(#FFEEEC,#2a1615);--soft:light-dark(#FFF9F7,#1b1413);--red:light-dark(#E60012,#ff4b3a);--field:light-dark(#ffffff,#1b1413)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:920px;margin:0 auto}
+.num{font-family:Archivo,"Noto Sans JP",sans-serif;font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:0 0 8px;font-weight:900}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.3;margin:0;font-weight:900}
+h3{font-size:14px;margin:12px 0 6px;color:var(--sub)}
+p{margin:0 0 10px}
+.sub{color:var(--sub);font-size:14.5px;margin:2px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:center}
+.top img{width:150px;height:auto}
+@media(max-width:600px){.top{grid-template-columns:1fr}.top img{display:none}}
+.status{font-size:13px;color:var(--sub);border-top:4px solid var(--ink);padding-top:10px;margin-bottom:16px}
+.test{background:var(--wash);color:var(--red);font-weight:700;font-size:14px;border-radius:8px;padding:8px 12px;margin-top:12px}
+/* route */
+.route{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin-top:22px}
+.route::before{content:"";position:absolute;left:5%;right:5%;top:20px;height:6px;background:linear-gradient(90deg,var(--red) 0 50%,var(--ink) 50% 100%);border-radius:3px}
+.st{position:relative;text-align:center;color:var(--ink);text-decoration:none;padding:0 2px}
+.st i{display:block;width:30px;height:30px;margin:8px auto;border-radius:50%;background:var(--bg);border:6px solid var(--red)}
+.st.b i{border-color:var(--ink)}
+.st .sn{position:absolute;top:13px;left:0;right:0;font-size:12px;color:var(--red)}
+.st.b .sn{color:var(--ink)}
+.st.done i{background:var(--red)}.st.b.done i{background:var(--ink)}
+.st.done .sn{color:#fff}.st.b.done .sn{color:var(--bg)}
+.st b{display:block;font-size:13px;line-height:1.35}
+.st:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+@media(max-width:760px){.route{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:6px}.route::before{display:none}.st b{font-size:12px}}
+/* form */
+.part{padding-block:22px}
+.part.a{background:var(--red);color:#fff}.part.b{background:var(--ink);color:var(--bg)}
+.part .sub{color:inherit;opacity:.85}
+.pk{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:14px;margin:0}
+.step{border-bottom:1px solid var(--line)}
+.shead{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.big{font-size:clamp(40px,6vw,56px);line-height:1;color:var(--red);flex:none;min-width:1.2em}
+.step.b .big{color:var(--ink)}
+details.hint{background:var(--wash);border-radius:10px;padding:0 16px;margin-bottom:18px}
+.step.b details.hint{background:var(--soft);border:1px solid var(--line)}
+details.hint summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:12px 0;min-height:44px;list-style:none}
+details.hint summary::before{content:"＋ ";color:var(--red)}
+details.hint[open] summary::before{content:"－ "}
+details.hint summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+details.hint .in{padding-bottom:14px;font-size:14.5px}
+details.hint ul{margin:0;padding-left:1.2em}
+details.hint li{margin-bottom:6px}
+.fld{margin-bottom:18px}
+.fld label.q,.fld .q{display:block;font-weight:700;font-size:15.5px;line-height:1.55;margin-bottom:6px}
+.req{color:var(--red);font-size:12.5px;margin-left:6px;white-space:nowrap}
+input[type=text],input[type=date],select,textarea{width:100%;font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 20%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.chips input{width:18px;height:18px;accent-color:var(--red)}
+.chips label:has(input:checked){border-color:var(--red);background:var(--wash)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.err{color:var(--red);font-size:14px;font-weight:700;margin-top:4px}
+/* finish */
+.checks{list-style:none;padding:0;margin:12px 0 0;columns:2 20em;column-gap:24px}
+.checks li{break-inside:avoid;display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;font-size:15px;color:var(--sub)}
+.checks li span.mk{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-top:3px}
+.checks li.ok{color:var(--ink)}
+.checks li.ok span.mk{background:var(--red);border-color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+button{font:700 16px "Noto Sans JP",system-ui,sans-serif;border-radius:999px;padding:12px 26px;min-height:48px;cursor:pointer;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}
+.note{font-size:13.5px;color:var(--sub)}
+.bar{position:sticky;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;align-items:center;gap:14px}
+.meter{flex:1;height:10px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.bar .pc{font-size:15px;white-space:nowrap}
+.bar a{color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}
+.saved{font-size:12.5px;color:var(--sub);white-space:nowrap}
+@media(max-width:600px){.saved{display:none}}
+#done{display:none}
+body.sent #sheet,body.sent .bar{display:none}
+body.sent #done{display:block}
+.donebox{background:var(--wash);border-radius:12px;padding:22px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}
+.donebox img{width:120px}
+@media(max-width:600px){.donebox{grid-template-columns:1fr}.donebox img{width:90px}}
+#copybox{width:100%;margin-top:12px;display:none}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<div id="sheet">
+<header class="band">
+<div class="wrap">
+<div class="status">＆Y ／ 入社して最初のワーク ／ フェーズ1の前</div>
+<div class="top">
+<div>
+<h1>ビジョン構築シート</h1>
+<p class="sub" style="font-size:16px">10の駅を順に埋めていく。整えずに、雑に書いてOK。書いた内容はこのブラウザに自動で保存されるので、何日かに分けて進められる。各ステップの「なぜ・つまずき・見本」を開くと、ヒントが見られる。</p>
+</div>
+<img src="assets/andy-telescope.webp" alt="望遠鏡をのぞくアンディくん">
+</div>
+<div class="test" id="testmode" hidden>テストモード：送信先が未設定のため、提出しても保存されません（下書きの自動保存とコピーは使えます）</div>
+<nav class="route" aria-label="ステップ"><a class="st a" data-n="1" href="#s1"><i></i><span class="sn num">1</span><b>広げる</b></a><a class="st a" data-n="2" href="#s2"><i></i><span class="sn num">2</span><b>絞る</b></a><a class="st a" data-n="3" href="#s3"><i></i><span class="sn num">3</span><b>なぜ自分か</b></a><a class="st a" data-n="4" href="#s4"><i></i><span class="sn num">4</span><b>一文にする</b></a><a class="st a" data-n="5" href="#s5"><i></i><span class="sn num">5</span><b>叶ったときの自分</b></a><a class="st b" data-n="6" href="#s6"><i></i><span class="sn num">6</span><b>1年後の状態</b></a><a class="st b" data-n="7" href="#s7"><i></i><span class="sn num">7</span><b>売上とビジョンをつなぐ</b></a><a class="st b" data-n="8" href="#s8"><i></i><span class="sn num">8</span><b>数字にする</b></a><a class="st b" data-n="9" href="#s9"><i></i><span class="sn num">9</span><b>状態の青写真</b></a><a class="st b" data-n="10" href="#s10"><i></i><span class="sn num">10</span><b>判断点と切り替え</b></a></nav>
+</div>
+</header>
+
+<section class="band" style="background:var(--soft);border-block:1px solid var(--line)">
+<div class="wrap">
+<h2>あなたについて</h2>
+<p class="sub">提出すると、上司と役員が見られる場所に届く。同じ「名前・チーム・版」で出し直すと、上書きされる。</p>
+<div class="grid2" style="margin-top:14px"><div class="fld"><label class="q" for="name">名前<span class="req">必須</span></label><input type="text" id="name" autocomplete="off"></div><div class="fld"><label class="q" for="team">チーム<span class="req">必須</span></label><select id="team"><option value="">選んでください</option><option>チームうめ</option><option>チームけいた</option><option>チームあかり</option><option>チームまなと</option><option>チームこうたろう</option><option>チームれお</option><option>チームあゆう</option><option>チームみき</option><option>その他・未定</option></select></div><div class="fld"><label class="q" for="boss">壁打ちする上司の名前</label><input type="text" id="boss" autocomplete="off"></div><div class="fld"><label class="q" for="joined">入社日</label><input type="date" id="joined"></div><div class="fld"><label class="q" for="ver">どの版を出しますか<span class="req">必須</span></label><select id="ver"><option selected>初版</option><option>見直し版（Barise P1-05のあと）</option><option>確定版（上司と壁打ちのあと）</option></select></div></div>
+</div>
+</section>
+
+<section class="band part a"><div class="wrap"><p class="pk">Part A</p><h2>ビジョンをつくる</h2><p class="sub">自分の理想を、人に伝わる言葉にする</p></div></section>
+<section class="band step a" id="s1"><div class="wrap">
+<div class="shead"><span class="big num">1</span><div><h2>広げる</h2><p class="sub">両極端ワーク</p></div></div>
+<details class="hint"><summary>なぜ・つまずき・見本を見る</summary><div class="in">
+<h3>なぜこの問いか</h3><p>①は「欲しいもの」が出る問い、②は「手放せないもの」が出る問い。この2つのズレが、次のステップの材料になる。BariseのP1-05と同じ問い。</p>
+<h3>つまずきやすいところ</h3><ul><li>すでに座右の銘や「なりたい姿」を持っている人ほど、答えをそこに寄せてしまう。このステップの間だけは横に置く。最後に同じところへ戻ってくるなら、それが答え合わせになる</li><li>書きながら整理しようとして、手が止まる。分けるのは次のステップでやる</li></ul>
+<h3>見本（梅原の例）</h3><ul><li>① 気の許せる仲間と気兼ねなく遊びに行きたい／全世界の覇者になってみたい／宇宙に行きたい／タワーマンションの高層階に住みたい／高級車がほしい／お金に困らない資産がほしい／有名な芸能人になりたい／部下とバカな遊びをしたい／今の脳みそのまま20代前半に戻りたい（ほか）</li><li>② 部下に会って、今までの感謝を伝えて、抱きしめる。やり残しで一番悔しいのは「ある部下の夢を、まだ叶えられていないこと」（家族に関する答えは省略）</li><li>座右の銘は「一流の教育者」だったが、①に「教育」は1つも出てこなかった。これは悪いことではなく、次で掘る材料になった</li></ul>
+<h3>上司・壁打ち役へ</h3><p>このステップでは、分けるだけ。否定も整理もしない。ここで整理すると、相手が出さなくなる。</p></div></details>
+<div class="fld"><label class="q" for="s1_free">① 制限がなかったら、何をしたいですか？（10個以上。思いつく順に）</label><textarea id="s1_free" rows="6"></textarea></div><div class="fld"><label class="q" for="s1_last">② 今日が人生最後の1日だったら、何をしますか？（誰と会う？ 何をする？ 誰に何を言う？ やり残して一番悔しいことは？）</label><textarea id="s1_last" rows="4"></textarea></div>
+</div></section>
+<section class="band step a" id="s2"><div class="wrap">
+<div class="shead"><span class="big num">2</span><div><h2>絞る</h2><p class="sub">で、何がしたいの？</p></div></div>
+<details class="hint"><summary>なぜ・つまずき・見本を見る</summary><div class="in">
+<h3>なぜこの問いか</h3><p>②の問いになると、物やお金、注目はほとんど消える。消えたものは「手段」の候補、残ったものは「軸」の候補。一番の材料は「やり残し」。</p>
+<h3>つまずきやすいところ</h3><ul><li>やり残しに他人のこと（部下の夢、身近な人の幸せ）が入っている人は、リーダーや教育者に向いた軸を持っている。ただ、そのままだと本人がいないビジョンになる。必ず「そのとき、自分は何を得る？」を自分に返す</li><li>欲（認められたい、お金がほしい）を隠すと、ビジョンが軽くなる。正直に書く。欲は、ビジョンを前に進める燃料になる</li><li>欲と、自分が大事にしている価値観がぶつかっていても、消さない。ぶつかっていると自覚して、自分の言葉で扱えるかどうかで、ビジョンの重さが変わる</li><li>他人の反応（「言ってもらう」「認めてもらう」）がゴールに入っていたら、後で数字にするときに、自分で動かせる指標に置き換える（Step 6）</li></ul>
+<h3>見本（梅原の例）</h3><ul><li>②に残ったのは「大切な人」と「部下」だけ。①の物・お金・注目は全部消えた</li><li>やり残しの「ある部下の夢」は、その部下個人の話ではなく、「自分を信じてついてきてくれた部下の目標・目的を叶えること」だった。それが自分の教育観</li><li>叶ったときに得たいもの：「梅さんのおかげで今の人生がある」と心から言ってもらうこと。承認欲求だと自覚している</li><li>①の物欲も、正直に言うと自己満足（承認欲求・自己肯定感）</li><li>「一番」は、人数ではなく深さで測る</li><li>ぶつかり：大事にしている価値観は「無条件で相手の幸せを願う」なのに、出てきたのは「叶えたうえで、言ってもらいたい」。この矛盾を自覚したうえで、両方残した</li></ul>
+<h3>上司・壁打ち役へ</h3><p>最初に出た答えに、すぐ同意しない。一番引っかかったところを率直に返す。</p></div></details>
+<div class="fld"><label class="q" for="s2_left">①と②を並べて、②で残ったものと、消えたものは？</label><textarea id="s2_left" rows="3"></textarea></div><div class="fld"><label class="q" for="s2_regret">やり残しに入っているものは？</label><textarea id="s2_regret" rows="2"></textarea></div><div class="fld"><label class="q" for="s2_gain">それが叶ったとき、あなた自身は何を感じて、何を手に入れている？</label><textarea id="s2_gain" rows="3"></textarea></div><div class="fld"><label class="q" for="s2_means">①の「欲しいもの」は、②のための手段？ それとも別に欲しいもの？（別に欲しい、でもいい）</label><textarea id="s2_means" rows="2"></textarea></div><div class="fld"><label class="q" for="s2_clash">欲と、自分が大事にしている価値観がぶつかっているところはある？（あれば）</label><textarea id="s2_clash" rows="2"></textarea></div>
+</div></section>
+<section class="band step a" id="s3"><div class="wrap">
+<div class="shead"><span class="big num">3</span><div><h2>なぜ自分か</h2><p class="sub">4つの角度</p></div></div>
+<details class="hint"><summary>なぜ・つまずき・見本を見る</summary><div class="in">
+<h3>なぜこの問いか</h3><p>一番詰まるステップ。ここが、ビジョンを人に語るときの「なぜ、あなたが？」への答えになる。4つ全部に答えなくていい。刺さるものを1〜2個選ぶ。</p>
+<h3>つまずきやすいところ</h3><ul><li>「求められているから」「得意だから」は、受け身や後付けの答えになりやすい。「求められなくなったら、やめるの？」で崩れる。否定せずに「なぜ求められるのか」に変えて掘る</li><li>角度を選んでも答えが出ないときは、問いを場面まで細かくする（いつ・誰に・何を）。抽象的な問いには、抽象的な答えしか返ってこない</li><li>「気がする」「つもり」が続いたら、事実を1つ添える（相手が実際に言った言葉、前にはなかった行動など）。人に語るとき、説得力は事実が1つあるかどうかで決まる</li></ul>
+<h3>見本（梅原の例）</h3><ul><li>最初の答えは「まだ言語化できていない。強いて言うなら、求められているから」</li><li>BとDを選んで、場面まで細かくした。一番しんどかったのは個人事業主の時代。プライドからメンターをつけず、稼ぐスキルややり方、考え方を教えてくれて、厳しく育ててくれる存在を作れなかった（作りにいこうとすらしていなかった）</li><li>今の部下には、時間を共有し、徹底して1on1をしてきた。本音を引き出して、正面からぶつかり、考え方や価値観を少しずつ変えてきた。仕事のパートナーではなく、人生単位で必要とされる存在であろうとしてきた</li><li>壁打ち役の仮説は「メンターがいなかった」だったが、本人が「作れなかった」と言い直した。原因を自分に置いたことで、届けたい相手が「自分から助けを求められない人」にはっきりした</li></ul>
+<h3>上司・壁打ち役へ</h3><p>仮説は出してよい。ただ、外れたところ、本人が言い直したところが一番大事。そこを拾って返す。</p></div></details>
+<div class="fld" id="s3_angles"><span class="q">刺さった角度はどれ？（1〜2個）</span><div class="chips"><label><input type="checkbox" name="s3_angles" value="A 過去">A 過去</label><label><input type="checkbox" name="s3_angles" value="B 昔の自分">B 昔の自分</label><label><input type="checkbox" name="s3_angles" value="C 怒り">C 怒り</label><label><input type="checkbox" name="s3_angles" value="D 逆から">D 逆から</label></div></div><div class="fld"><label class="q" for="s3_scene">選んだ角度で、場面まで書く（いつ・誰に・何を）</label><textarea id="s3_scene" rows="6"></textarea></div><div class="fld"><label class="q" for="s3_why">まとめると、なぜ「あなた」なのか？</label><textarea id="s3_why" rows="3"></textarea></div>
+</div></section>
+<section class="band step a" id="s4"><div class="wrap">
+<div class="shead"><span class="big num">4</span><div><h2>一文にする</h2><p class="sub">一言＋説明、自分用と語る用</p></div></div>
+<details class="hint"><summary>なぜ・つまずき・見本を見る</summary><div class="in">
+<h3>なぜこの問いか</h3><p>ビジョンは、人に語って初めて仲間が集まる。長いと覚えてもらえない。短いだけだと伝わらない。だから2段にする。</p>
+<h3>つまずきやすいところ</h3><ul><li>直すときは4つを見る。① 一言になっているか（段落になっていないか）② 対象の範囲が、文の途中で変わっていないか ③ 原体験が、言い直す前の言い方に戻っていないか ④ 普段やっていることより、小さく書いていないか</li><li>欲（承認欲求など）は消さずに「自分用」に残す。「語る用」では、聞く人にまっすぐ届く言い方にする</li></ul>
+<h3>見本（梅原の例）</h3><ul><li>語る用（一言）：自分の元に来てくれた人の「やりたい」を見つけ、育て、叶える、&quot;孝行&quot;の教育者になる。</li><li>語る用（説明）：親の「やりたい」を叶えるのが親孝行なら、部下の「やりたい」を叶えるのは部下孝行。自分はビジネス人生のなかで、プライドからメンターを作れなかった。作りにいこうとすらしていなかった。そして、その間は成長できなかった。だから、自分の元に来てくれた人には、同じ思いをさせない。自分が教育者として一流になり、その人の人生の大きなきっかけになる。そして、「おかげさまで」と言ってもらえる人生にしたい。</li><li>自分用（追加分）：「おかげさまで」と言ってもらえることが、自分の存在価値と承認欲求につながっている。「一流」は深さで測る</li><li>直した跡：初稿は段落になっていて、「関わった人」と「自分の元に来てくれた人」が混ざり、原体験が「メンターがいなくて」に戻り、「やりたいを叶える」だけで普段の動き（見つけて、育てる）より小さかった。4つとも直した</li></ul>
+<h3>上司・壁打ち役へ</h3><p>一文は本人に書かせる。上司が書いた一文は、本人の言葉にならない。直すときは、先に一番いい言葉を名指しで残してから（見本では「部下孝行」）。</p></div></details>
+<div class="fld"><label class="q" for="s4_one">ビジョン（一言）：覚えてもらう一言<span class="req">必須</span></label><textarea id="s4_one" rows="2"></textarea></div><div class="fld"><label class="q" for="s4_desc">ビジョン（説明）：なぜ・どうやって</label><textarea id="s4_desc" rows="5"></textarea></div><div class="fld"><label class="q" for="s4_self">自分用：語る用には入れないけれど、本当はこう思っていること</label><textarea id="s4_self" rows="3"></textarea></div><div class="fld"><label class="q" for="s4_value">My Value is …（一番大事にしている価値観を一言で）</label><input type="text" id="s4_value" autocomplete="off"></div><div class="fld" id="s4_check"><span class="q">直すときの4つのチェック（できたものに印）</span><div class="chips"><label><input type="checkbox" name="s4_check" value="一言になっている">一言になっている</label><label><input type="checkbox" name="s4_check" value="対象の範囲がブレていない">対象の範囲がブレていない</label><label><input type="checkbox" name="s4_check" value="原体験が言い直す前に戻っていない">原体験が言い直す前に戻っていない</label><label><input type="checkbox" name="s4_check" value="普段やっていることより小さく書いていない">普段やっていることより小さく書いていない</label></div></div>
+</div></section>
+<section class="band step a" id="s5"><div class="wrap">
+<div class="shead"><span class="big num">5</span><div><h2>叶ったときの自分</h2><p class="sub">7つのレンズ</p></div></div>
+<details class="hint"><summary>なぜ・つまずき・見本を見る</summary><div class="in">
+<h3>なぜこの問いか</h3><p>数字だけのロードマップは、走っている途中で「何のためか」が見えなくなる。叶ったときの自分の状態まで描けていると、苦しいときにここへ戻ってこられる。</p>
+<h3>つまずきやすいところ</h3><ul><li>ビジョンの要素を全部浅く書くより、一番の軸を1つ深く書く。1つ深く書けると、残りはその型で早く進む</li><li>承認が軸にある人は、7番を必ず書く。承認は、満たされた瞬間に次を欲しくなる性質がある。そこを自覚しているかどうかで、叶ったあとに「まだ足りない」で走り続けるのか、ちゃんと受け取ってから次に行けるのかが変わる</li><li>解像度の目安。低い：「達成して嬉しい」。高い：「発表のあと、廊下に出たら手が少し震えていた。嬉しいより先に『終わった』が来て、遅れて、ずっと引っかかっていた『自分には無理かも』が消えているのに気づいた」</li></ul>
+<h3>見本（梅原の例）</h3><p>見本は空けている（梅原も取り組み中）。</p>
+<h3>上司・壁打ち役へ</h3><p>ここは上司がたたき台を書かない。問いだけ渡す。上司が書くと、それらしい言葉が並ぶだけで、解像度は上がらない。</p></div></details>
+<div class="fld"><label class="q" for="s5_1">1 場面：いつ、どこで、誰といるときに起きている？</label><textarea id="s5_1" rows="2"></textarea></div><div class="fld"><label class="q" for="s5_2">2 感情：どんな気持ち？（混ざっているものを全部）</label><textarea id="s5_2" rows="2"></textarea></div><div class="fld"><label class="q" for="s5_3">3 体：体のどこで感じている？</label><textarea id="s5_3" rows="1"></textarea></div><div class="fld"><label class="q" for="s5_4">4 心のセリフ：心の中で、自分に何と言っている？</label><textarea id="s5_4" rows="2"></textarea></div><div class="fld"><label class="q" for="s5_5">5 消えたもの：今はあって、そのときには消えているものは？</label><textarea id="s5_5" rows="2"></textarea></div><div class="fld"><label class="q" for="s5_6">6 行動：そのあと、何をしたくなっている？ 誰に連絡している？</label><textarea id="s5_6" rows="2"></textarea></div><div class="fld"><label class="q" for="s5_7">7 次の欲：満たされたあと、次に何が欲しくなっている？</label><textarea id="s5_7" rows="2"></textarea></div>
+</div></section>
+<section class="band part b"><div class="wrap"><p class="pk">Part B</p><h2>1年ロードマップにつなぐ</h2><p class="sub">ここは問いと考え方だけ。書き方・形式は自分で決める</p></div></section>
+<section class="band step b" id="s6"><div class="wrap">
+<div class="shead"><span class="big num">6</span><div><h2>1年後の状態</h2><p class="sub">ビジョンの要素ごとに</p></div></div>
+<details class="hint"><summary>なぜ・つまずき・見本を見る</summary><div class="in">
+<h3>なぜこの問いか</h3><p>ビジョンは10年単位、ロードマップは1年単位。そのままつなぐと、間がぽっかり空く。「1年後に何が起きていれば前に進んでいると言えるか」が、その間の橋になる。</p>
+<h3>つまずきやすいところ</h3><ul><li>他人の反応や、他人が決めること（ポジション・権限）が入っていたら、自分でコントロールできる形に書き換える。そのままKGIにすると、どれだけやり切っても達成できないことがある</li></ul>
+<h3>見本（梅原の例）</h3><ul><li>部下孝行：「やりたい」が叶った部下が1名、叶いつつある部下が3名</li><li>チャンスを渡す器：自分の管轄で、自走する月1,000万のチームが3本</li><li>自分の立ち位置：顧客と接点を持つ現場には出ず、統括のみ</li><li>最初は「自分の存在が大きいと言われている状態」も書いていた → 相手の心はコントロールできないので、「叶った人の数」で測る形に置き換えた</li></ul>
+<h3>上司・壁打ち役へ</h3><p>「言われている」「任されている」が出たら、自分で動かせる指標への置き換えを一緒に考える。</p></div></details>
+<div class="fld"><label class="q" for="s6_state">1年後、ビジョンの要素ごとに、何が起きていれば「向かっている」と言える？（事実で確認できる形で）</label><textarea id="s6_state" rows="5"></textarea></div><div class="fld"><label class="q" for="s6_replace">他人の反応や他人が決めることを、自分で動かせる形に置き換えたものは？（あれば）</label><textarea id="s6_replace" rows="2"></textarea></div>
+</div></section>
+<section class="band step b" id="s7"><div class="wrap">
+<div class="shead"><span class="big num">7</span><div><h2>売上とビジョンをつなぐ</h2><p class="sub">売上はノルマではなく、器</p></div></div>
+<details class="hint"><summary>なぜ・つまずき・見本を見る</summary><div class="in">
+<h3>なぜこの問いか</h3><p>ロードマップの基準は全員「1年後に部下が自走して月1,000万」。ここを「会社に言われた数字」のまま走ると、ノルマになる。自分のビジョンの中から、売上とつながる言葉を探す。</p>
+<h3>つまずきやすいところ</h3><ul><li>外から持ってきた理屈（「会社のため」「稼げるから」）でつなぐと、ノルマに聞こえる。つなぐ言葉は、必ず自分のビジョンの中から探す</li><li>自走の定義：自分が顧客と接点を持つ現場に出ずに、マネジメントとチーム運営をメインにしながら、チームで月1,000万が上がっている状態</li></ul>
+<h3>見本（梅原の例）</h3><ul><li>ビジョンの中の「人にきっかけやチャンスを与えられるようになる」 → チャンスを渡すには、チーム・事業・お金という器が要る → 売上は、その器の大きさ</li><li>さらに、器を「渡せたリーダーの席の数（＝チームの数）」で測ると、ビジョンとセンターピンが同じものになった。売上を、ビジョンの言葉で語れるようになる</li></ul>
+<h3>上司・壁打ち役へ</h3><p>本人がつなぐ言葉を見つけるまで、答えを言わない。見つからないときは「その売上で、誰に何を渡せる？」を聞く。</p></div></details>
+<div class="fld"><label class="q" for="s7_word">あなたのビジョンの中で、売上が必要になる言葉はどれ？</label><textarea id="s7_word" rows="2"></textarea></div><div class="fld"><label class="q" for="s7_give">その売上があると、あなたは誰に、何を渡せるようになる？</label><textarea id="s7_give" rows="3"></textarea></div>
+</div></section>
+<section class="band step b" id="s8"><div class="wrap">
+<div class="shead"><span class="big num">8</span><div><h2>数字にする</h2><p class="sub">1チームの1年を先に作る</p></div></div>
+<details class="hint"><summary>なぜ・つまずき・見本を見る</summary><div class="in">
+<h3>なぜこの問いか</h3><p>全体の数字だけでは、何をすればいいかが見えない。最小単位（1チーム・1人）の1年を先に作れば、全体はそれを時期をずらして並べたものになる。</p>
+<h3>つまずきやすいところ</h3><ul><li>単位をそろえる（月か年か、売上か利益か）。1年後の状態を書くと、ほぼ必ず混ざる</li><li>合計と内訳を足し算して、合っているか確かめる</li><li>自分でコントロールできない数字（他チームの売上など）は、KGIから外して「前提」の行に置く</li><li>完成形は2:6:2を入れて書く。全員が戦力になる前提で書くと、人数を少なく見積もる</li><li>2:6:2を入れた平均の生産性が、今の実感値と合っているかを見る。合っていれば、勝負は生産性ではなく、人数をそろえて残すこと</li><li>いつまでに始めないと間に合わないかを逆算する。1チームが自走するまでには約12ヶ月かかる</li><li>全部残る前提で引かない。残る数から、始める数を逆算する（定着率）</li><li>最初の4〜5ヶ月は、リーダー自身が営業の主力になる。リーダーの条件は「自分で月300万を売れること」</li></ul>
+<h3>見本（梅原の例）</h3><ul><li>1チームの完成形：リーダー1（顧客接点ゼロ）＋営業5名（うち月300万を上げるのが2〜3名）＋集客10名（月10アポを出すのが5名前後）＝16名。月50アポ → 着座 約34 → 成約50%で約17契約 → 単価60万で月1,000万</li><li>育ち方：立ち上げ（0〜3ヶ月）リーダーが自ら営業＋集客3〜4で300万 → 成長（3〜6ヶ月）営業2・集客6で600万 → 完成手前（6〜9ヶ月）営業4・集客8で900万 → 自走（9〜12ヶ月）営業5・集客10で1,000万</li><li>平均すると営業1人200万・集客1人5アポで、今の実感値とほぼ同じ。最初に理想で書いた完成形は7〜9人だったが、2:6:2を入れると16人になった</li><li>定着率6割で、1チームあたり年25人前後の採用が要る</li><li>※ 数字は2026年11月時点の＆Yの実感値。配属業務や時期で変わるので、上司と確かめる</li></ul>
+<h3>上司・壁打ち役へ</h3><p>数字の割り振りは、たたき台を一緒に出してよい（ビジョンと違って、ここは本人の言葉である必要はない）。ただし最後は本人の実感値で直させる。</p></div></details>
+<div class="fld"><label class="q" for="s8_goal">1年後のゴールの数字（部下が自走して月1,000万）と、その中身</label><textarea id="s8_goal" rows="3"></textarea></div><div class="fld"><label class="q" for="s8_team">1チームの完成形（人数・役割・2:6:2）</label><textarea id="s8_team" rows="3"></textarea></div><div class="fld"><label class="q" for="s8_quarter">四半期ごとの数字（いつ立ち上げて、どう育つか）</label><textarea id="s8_quarter" rows="4"></textarea></div><div class="fld"><label class="q" for="s8_gap">今との差（足りない人）と、どう集めるか</label><textarea id="s8_gap" rows="3"></textarea></div>
+</div></section>
+<section class="band step b" id="s9"><div class="wrap">
+<div class="shead"><span class="big num">9</span><div><h2>状態の青写真</h2><p class="sub">その時の自分は、何をしていて、何ができるようになっているか</p></div></div>
+<details class="hint"><summary>なぜ・つまずき・見本を見る</summary><div class="in">
+<h3>なぜこの問いか</h3><p>数字だけのロードマップは、「何をしている人か」が見えない。四半期ごとの自分の姿が描けていると、今やっていることがビジョンのどこにつながっているかが分かる。</p>
+<h3>つまずきやすいところ</h3><ul><li>成長実感は、上司がたたき台を出しても、最後は必ず自分の言葉に置き換える</li><li>時間の割合を数字で出す。複数のことを抱える人は、ここで初めて「時間が足りない」ことに気づく</li><li>測り方を決める。測らないもの（結果としてついてくるもの）も、「測らない」と決めておく</li></ul>
+<h3>見本（梅原の例）</h3><ul><li>Q1 種をまく：採用と立ち上げに全振り。成長実感は「採用と立ち上げを、同時に回せる」</li><li>Q2 手を離し始める：渡したチームを、リーダーが自分で回し始める。「自分が現場に出なくても、数字が立つ」</li><li>Q3 任せて、次を起こす：1on1の相手が、メンバーからリーダーに変わる。「意思決定を言語化して、任せ切れる」</li><li>Q4 統括する：自分が現場にいなくても、チームが毎月1,000万を出している。「自分が育てた人が、次の人を育てている」</li><li>測り方：部下孝行＝叶った人の数／チャンスを渡す器＝渡せたリーダーの席の数／一流の教育者＝自分が育てたリーダーが、また育てた人の数／「おかげさまで」＝測らない（ほかをやり切った結果）</li></ul>
+<h3>上司・壁打ち役へ</h3><p>四半期ごとの姿が「数字の言い換え」になっていないかを見る。景色と動きが、場面として浮かぶところまで聞く。</p></div></details>
+<div class="fld"><label class="q" for="s9_q1">Q1（1〜3ヶ月目）：時間の使い方・周りの景色・自分の動き・成長実感</label><textarea id="s9_q1" rows="3"></textarea></div><div class="fld"><label class="q" for="s9_q2">Q2（4〜6ヶ月目）：同じく</label><textarea id="s9_q2" rows="3"></textarea></div><div class="fld"><label class="q" for="s9_q3">Q3（7〜9ヶ月目）：同じく</label><textarea id="s9_q3" rows="3"></textarea></div><div class="fld"><label class="q" for="s9_q4">Q4（10〜12ヶ月目）：同じく</label><textarea id="s9_q4" rows="3"></textarea></div><div class="fld"><label class="q" for="s9_measure">ビジョンの要素ごとに、何で測る？（測らないものも決める）</label><textarea id="s9_measure" rows="3"></textarea></div>
+</div></section>
+<section class="band step b" id="s10"><div class="wrap">
+<div class="shead"><span class="big num">10</span><div><h2>判断点と切り替え</h2><p class="sub">崩れる前に、崩れたときを決めておく</p></div></div>
+<details class="hint"><summary>なぜ・つまずき・見本を見る</summary><div class="in">
+<h3>なぜこの問いか</h3><p>計画は仮説。目標がきついときは、目標を下げるのではなく、判断点と切り替え先を先に決めておく。そうすれば、崩れたときに迷わず次に行ける。</p>
+<h3>つまずきやすいところ</h3><ul><li>判断点は「いつ」と「何が」をセットで書く（「様子を見て」は判断点ではない）</li><li>ロードマップは走りながら書き換えてよい。何もなく走ることを良しとしないだけ</li></ul>
+<h3>見本（梅原の例）</h3><ul><li>1月末に新しいリーダーが2人立っていなければ、自走チームを3本から2本＋育成中のチームに切り替える</li><li>9ヶ月目に月300万を上げる営業が2名いなければ、リーダーが現場に戻る</li><li>センターピン：リーダーの数（チームの数は、リーダーの数を超えられない）</li></ul>
+<h3>上司・壁打ち役へ</h3><p>判断点が「いつ・何が」になっているかだけを見る。切り替え先の中身は、本人に考えさせる。</p></div></details>
+<div class="fld"><label class="q" for="s10_points">いつ、何が起きていなければ、どう切り替える？</label><textarea id="s10_points" rows="4"></textarea></div><div class="fld"><label class="q" for="s10_pin">それが崩れると、ほかが全部崩れるもの（センターピン）は？</label><textarea id="s10_pin" rows="2"></textarea></div>
+</div></section>
+
+<section class="band" id="finish">
+<div class="wrap">
+<h2>提出する前に</h2>
+<p class="sub">「必ず入っている項目」が埋まると、印がつく。全部そろっていなくても、初版は提出できる。</p>
+<ul class="checks" id="checks"><li id="ck0"><span class="mk"></span>ビジョン（一言＋説明）</li><li id="ck1"><span class="mk"></span>なぜ自分か（原体験が場面で書けている）</li><li id="ck2"><span class="mk"></span>My Value is …</li><li id="ck3"><span class="mk"></span>叶ったときの自分（場面・感情・心のセリフ・次の欲）</li><li id="ck4"><span class="mk"></span>1年後の状態（ビジョンの要素ごと）</li><li id="ck5"><span class="mk"></span>売上とビジョンのつながり</li><li id="ck6"><span class="mk"></span>1年後のゴールの数字と四半期ごとの数字</li><li id="ck7"><span class="mk"></span>フォーメーション（完成形・今との差・集め方）</li><li id="ck8"><span class="mk"></span>状態の青写真と測り方</li><li id="ck9"><span class="mk"></span>判断点とセンターピン</li></ul>
+<div class="btns">
+<button type="button" class="main" id="submit">提出する</button>
+<button type="button" id="copy">内容をコピーする</button>
+</div>
+<p class="err" id="formerr" hidden></p>
+<textarea id="copybox" rows="8" readonly aria-label="コピー用のテキスト"></textarea>
+<p class="note" style="margin-top:12px">下書きは、このブラウザにだけ保存される。別のパソコンやスマホでは引き継がれないので、端末を変えるときは「内容をコピーする」で控えておく。</p>
+</div>
+</section>
+</div>
+
+<div class="bar" id="bar"><div class="wrap"><span class="pc"><b class="num" id="pcnum">0</b> / 10 駅</span><div class="meter"><i id="meter"></i></div><span class="saved" id="saved"></span><a href="#finish">提出へ</a></div></div>
+
+<section class="band" id="done">
+<div class="wrap">
+<div class="donebox">
+<img src="assets/andy-salute.webp" alt="敬礼するアンディくん">
+<div>
+<h2 id="donetitle">提出しました</h2>
+<p id="donemsg" style="margin-top:8px">おつかれさま。次は上司との壁打ち。書いたビジョンを、自分の言葉で語れるようにしておこう。</p>
+<p class="note" id="donemeta"></p>
+</div>
+</div>
+<div class="btns"><button type="button" id="back">シートに戻る</button></div>
+</div>
+</section>
+
+<script src="config.js"></script>
+<script>
+{
+const FIELDS = [{"id": "name", "head": "名前", "type": "text", "step": 0, "stitle": ""}, {"id": "team", "head": "チーム", "type": "team", "step": 0, "stitle": ""}, {"id": "boss", "head": "上司", "type": "text", "step": 0, "stitle": ""}, {"id": "joined", "head": "入社日", "type": "date", "step": 0, "stitle": ""}, {"id": "ver", "head": "版", "type": "ver", "step": 0, "stitle": ""}, {"id": "s1_free", "head": "①制限がなかったら", "type": "area", "step": 1, "stitle": "広げる"}, {"id": "s1_last", "head": "②最後の1日なら", "type": "area", "step": 1, "stitle": "広げる"}, {"id": "s2_left", "head": "残ったもの・消えたもの", "type": "area", "step": 2, "stitle": "絞る"}, {"id": "s2_regret", "head": "やり残し", "type": "area", "step": 2, "stitle": "絞る"}, {"id": "s2_gain", "head": "叶ったとき自分が得るもの", "type": "area", "step": 2, "stitle": "絞る"}, {"id": "s2_means", "head": "欲しいものは手段か", "type": "area", "step": 2, "stitle": "絞る"}, {"id": "s2_clash", "head": "欲と価値観のぶつかり", "type": "area", "step": 2, "stitle": "絞る"}, {"id": "s3_angles", "head": "選んだ角度", "type": "angles", "step": 3, "stitle": "なぜ自分か"}, {"id": "s3_scene", "head": "場面", "type": "area", "step": 3, "stitle": "なぜ自分か"}, {"id": "s3_why", "head": "なぜ自分か", "type": "area", "step": 3, "stitle": "なぜ自分か"}, {"id": "s4_one", "head": "ビジョン（一言）", "type": "area", "step": 4, "stitle": "一文にする"}, {"id": "s4_desc", "head": "ビジョン（説明）", "type": "area", "step": 4, "stitle": "一文にする"}, {"id": "s4_self", "head": "自分用（追加分）", "type": "area", "step": 4, "stitle": "一文にする"}, {"id": "s4_value", "head": "My Value is", "type": "text", "step": 4, "stitle": "一文にする"}, {"id": "s4_check", "head": "4つのチェック", "type": "checks4", "step": 4, "stitle": "一文にする"}, {"id": "s5_1", "head": "叶った場面", "type": "area", "step": 5, "stitle": "叶ったときの自分"}, {"id": "s5_2", "head": "感情", "type": "area", "step": 5, "stitle": "叶ったときの自分"}, {"id": "s5_3", "head": "体", "type": "area", "step": 5, "stitle": "叶ったときの自分"}, {"id": "s5_4", "head": "心のセリフ", "type": "area", "step": 5, "stitle": "叶ったときの自分"}, {"id": "s5_5", "head": "消えたもの", "type": "area", "step": 5, "stitle": "叶ったときの自分"}, {"id": "s5_6", "head": "その後の行動", "type": "area", "step": 5, "stitle": "叶ったときの自分"}, {"id": "s5_7", "head": "次の欲", "type": "area", "step": 5, "stitle": "叶ったときの自分"}, {"id": "s6_state", "head": "1年後の状態", "type": "area", "step": 6, "stitle": "1年後の状態"}, {"id": "s6_replace", "head": "置き換えたもの", "type": "area", "step": 6, "stitle": "1年後の状態"}, {"id": "s7_word", "head": "売上とつながる言葉", "type": "area", "step": 7, "stitle": "売上とビジョンをつなぐ"}, {"id": "s7_give", "head": "売上で渡せるもの", "type": "area", "step": 7, "stitle": "売上とビジョンをつなぐ"}, {"id": "s8_goal", "head": "1年後のゴールの数字", "type": "area", "step": 8, "stitle": "数字にする"}, {"id": "s8_team", "head": "1チームの完成形", "type": "area", "step": 8, "stitle": "数字にする"}, {"id": "s8_quarter", "head": "四半期ごとの数字", "type": "area", "step": 8, "stitle": "数字にする"}, {"id": "s8_gap", "head": "今との差と集め方", "type": "area", "step": 8, "stitle": "数字にする"}, {"id": "s9_q1", "head": "Q1の青写真", "type": "area", "step": 9, "stitle": "状態の青写真"}, {"id": "s9_q2", "head": "Q2の青写真", "type": "area", "step": 9, "stitle": "状態の青写真"}, {"id": "s9_q3", "head": "Q3の青写真", "type": "area", "step": 9, "stitle": "状態の青写真"}, {"id": "s9_q4", "head": "Q4の青写真", "type": "area", "step": 9, "stitle": "状態の青写真"}, {"id": "s9_measure", "head": "測り方", "type": "area", "step": 9, "stitle": "状態の青写真"}, {"id": "s10_points", "head": "判断点と切り替え", "type": "area", "step": 10, "stitle": "判断点と切り替え"}, {"id": "s10_pin", "head": "センターピン", "type": "area", "step": 10, "stitle": "判断点と切り替え"}];
+const STEPS = {"1": ["s1_free", "s1_last"], "2": ["s2_left", "s2_regret", "s2_gain", "s2_means", "s2_clash"], "3": ["s3_angles", "s3_scene", "s3_why"], "4": ["s4_one", "s4_desc", "s4_self", "s4_value", "s4_check"], "5": ["s5_1", "s5_2", "s5_3", "s5_4", "s5_5", "s5_6", "s5_7"], "6": ["s6_state", "s6_replace"], "7": ["s7_word", "s7_give"], "8": ["s8_goal", "s8_team", "s8_quarter", "s8_gap"], "9": ["s9_q1", "s9_q2", "s9_q3", "s9_q4", "s9_measure"], "10": ["s10_points", "s10_pin"]};
+const CHECKS = [["ビジョン（一言＋説明）", ["s4_one", "s4_desc"]], ["なぜ自分か（原体験が場面で書けている）", ["s3_scene", "s3_why"]], ["My Value is …", ["s4_value"]], ["叶ったときの自分（場面・感情・心のセリフ・次の欲）", ["s5_1", "s5_2", "s5_4", "s5_7"]], ["1年後の状態（ビジョンの要素ごと）", ["s6_state"]], ["売上とビジョンのつながり", ["s7_word", "s7_give"]], ["1年後のゴールの数字と四半期ごとの数字", ["s8_goal", "s8_quarter"]], ["フォーメーション（完成形・今との差・集め方）", ["s8_team", "s8_gap"]], ["状態の青写真と測り方", ["s9_q1", "s9_q2", "s9_q3", "s9_q4", "s9_measure"]], ["判断点とセンターピン", ["s10_points", "s10_pin"]]];
+const OPTIONAL = ["s2_clash", "s6_replace", "s4_self", "s4_check", "s3_angles"];
+const KEY = "andy-vision-sheet-v1";
+const $ = (s) => document.querySelector(s);
+const endpoint = (window.SURVEY_CONFIG && window.SURVEY_CONFIG.endpoint) || "";
+if (!endpoint) $("#testmode").hidden = false;
+
+const val = (id) => {
+  const f = FIELDS.find((x) => x.id === id);
+  if (f.type === "angles" || f.type === "checks4") return [...document.querySelectorAll(`input[name="${id}"]:checked`)].map((x) => x.value).join("／");
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+};
+const setVal = (id, v) => {
+  const f = FIELDS.find((x) => x.id === id);
+  if (!f || v == null) return;
+  if (f.type === "angles" || f.type === "checks4") {
+    const vs = String(v).split("／");
+    document.querySelectorAll(`input[name="${id}"]`).forEach((x) => { x.checked = vs.includes(x.value); });
+  } else {
+    const el = document.getElementById(id);
+    if (el) el.value = v;
+  }
+};
+const collect = () => { const d = {}; FIELDS.forEach((f) => { d[f.id] = val(f.id); }); return d; };
+
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(KEY) || "{}"); Object.keys(d).forEach((k) => setVal(k, d[k])); } catch (e) {}
+}
+let tmr = null;
+function save() {
+  clearTimeout(tmr);
+  tmr = setTimeout(() => {
+    try { localStorage.setItem(KEY, JSON.stringify(collect())); const t = new Date(); $("#saved").textContent = `下書き保存 ${t.getHours()}:${String(t.getMinutes()).padStart(2, "0")}`; } catch (e) {}
+  }, 400);
+}
+
+function update() {
+  let done = 0;
+  Object.keys(STEPS).forEach((n) => {
+    const ids = STEPS[n].filter((id) => !OPTIONAL.includes(id));
+    const ok = ids.length && ids.every((id) => val(id));
+    const st = document.querySelector(`.st[data-n="${n}"]`);
+    if (st) st.classList.toggle("done", !!ok);
+    if (ok) done++;
+  });
+  $("#pcnum").textContent = done;
+  $("#meter").style.width = (done * 10) + "%";
+  CHECKS.forEach((c, i) => {
+    const li = document.getElementById("ck" + i);
+    if (li) li.classList.toggle("ok", c[1].every((id) => val(id)));
+  });
+}
+
+function asText(d) {
+  const lines = ["【ビジョン構築シート】"];
+  let cur = null;
+  FIELDS.forEach((f) => {
+    if (f.step !== cur) { cur = f.step; lines.push("", f.step ? `■ Step ${f.step} ${f.stitle}` : "■ あなたについて"); }
+    lines.push(`・${f.head}：${d[f.id] || "（未記入）"}`);
+  });
+  return lines.join("\n");
+}
+
+document.getElementById("sheet").addEventListener("input", () => { save(); update(); });
+document.getElementById("sheet").addEventListener("change", () => { save(); update(); });
+
+$("#copy").addEventListener("click", async () => {
+  const text = asText(collect());
+  const box = $("#copybox");
+  try { await navigator.clipboard.writeText(text); $("#copy").textContent = "コピーしました"; setTimeout(() => { $("#copy").textContent = "内容をコピーする"; }, 1800); }
+  catch (e) { box.style.display = "block"; box.value = text; box.focus(); box.select(); }
+});
+
+$("#submit").addEventListener("click", async () => {
+  const d = collect();
+  const err = $("#formerr");
+  const need = ["name", "team", "ver", "s4_one"].filter((id) => !d[id]);
+  if (need.length) {
+    const names = need.map((id) => FIELDS.find((f) => f.id === id).head).join("・");
+    err.textContent = `「${names}」を入れてください。`;
+    err.hidden = false;
+    const el = document.getElementById(need[0]); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus({ preventScroll: true }); }
+    return;
+  }
+  err.hidden = true;
+  const btn = $("#submit"); btn.disabled = true; btn.textContent = "送信中…";
+  const payload = Object.assign({ sentAt: new Date().toISOString() }, d);
+  try {
+    if (endpoint) {
+      const body = JSON.stringify(payload);
+      const send = () => fetch(endpoint, { method: "POST", mode: "no-cors", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
+      try { await send(); } catch (e) { await new Promise((r) => setTimeout(r, 1200)); await send(); }
+    } else {
+      await new Promise((r) => setTimeout(r, 600));
+    }
+    $("#donetitle").textContent = endpoint ? "提出しました" : "提出しました（テストモード）";
+    $("#donemeta").textContent = `${d.name}（${d.team}）／ ${d.ver}` + (endpoint ? "" : " ／ テストモードのため保存されていません");
+    document.body.classList.add("sent");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (e) {
+    err.textContent = "送信できませんでした。電波の良いところで、もう一度「提出する」を押してください。";
+    err.hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = "提出する";
+  }
+});
+$("#back").addEventListener("click", () => { document.body.classList.remove("sent"); window.scrollTo({ top: 0 }); });
+
+load(); update();
+}
+</script>
+</body>
+</html>
