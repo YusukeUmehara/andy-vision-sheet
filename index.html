@@ -121,7 +121,7 @@ body.sent #done{display:block}
 <div id="sheet">
 <header class="band">
 <div class="wrap">
-<div class="status">＆Y ／ 入社して最初のワーク ／ フェーズ1の前</div>
+<div class="status">＆Y ／ メンバー全員のワーク（新しく入った人は、フェーズ1の前に）</div>
 <div class="top">
 <div>
 <h1>ビジョン構築シート</h1>
@@ -439,7 +439,7 @@ $("#submit").addEventListener("click", async () => {
   }
   err.hidden = true;
   const btn = $("#submit"); btn.disabled = true; btn.textContent = "送信中…";
-  const payload = Object.assign({ sentAt: new Date().toISOString() }, d);
+  const payload = Object.assign({ sentAt: new Date().toISOString(), kind: "" }, d);
   try {
     if (endpoint) {
       const body = JSON.stringify(payload);

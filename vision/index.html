@@ -121,7 +121,7 @@ body.sent #done{display:block}
 <div id="sheet">
 <header class="band">
 <div class="wrap">
-<div class="status">＆Y ／ 入社して最初のワーク ／ フェーズ1の前</div>
+<div class="status">＆Y ／ メンバー全員のワーク ／ ビジョン編（Step 1〜6）</div>
 <div class="top">
 <div>
 <h1>ビジョン構築シート</h1>
@@ -152,7 +152,7 @@ body.sent #done{display:block}
 <section class="band" style="background:var(--soft);border-block:1px solid var(--line)">
 <div class="wrap">
 <h2>あなたについて</h2>
-<p class="sub">提出すると、上司と役員が見られる場所に届く。同じ「名前・チーム・版」で出し直すと、上書きされる。</p>
+<p class="sub">提出すると、梅原さんが読む。同じ「名前・チーム・版」で出し直すと、上書きされる。</p>
 <div class="grid2" style="margin-top:14px"><div class="fld"><label class="q" for="name">名前<span class="req">必須</span></label><input type="text" id="name" autocomplete="off"></div><div class="fld"><label class="q" for="team">チーム<span class="req">必須</span></label><select id="team"><option value="">選んでください</option><option>チームうめ</option><option>チームけいた</option><option>チームあかり</option><option>チームまなと</option><option>チームこうたろう</option><option>チームれお</option><option>チームあゆう</option><option>チームみき</option><option>その他・未定</option></select></div><div class="fld"><label class="q" for="boss">壁打ちする上司の名前</label><input type="text" id="boss" autocomplete="off"></div><div class="fld"><label class="q" for="joined">入社日</label><input type="date" id="joined"></div><div class="fld"><label class="q" for="ver">どの版を出しますか<span class="req">必須</span></label><select id="ver"><option selected>初版</option><option>見直し版（Barise P1-05のあと）</option><option>確定版（上司と壁打ちのあと）</option></select></div></div>
 </div>
 </section>
@@ -257,7 +257,7 @@ body.sent #done{display:block}
 <img src="assets/andy-salute.webp" alt="敬礼するアンディくん">
 <div>
 <h2 id="donetitle">提出しました</h2>
-<p id="donemsg" style="margin-top:8px">おつかれさま。次は上司との壁打ち。書いたビジョンを、自分の言葉で語れるようにしておこう。</p>
+<p id="donemsg" style="margin-top:8px">おつかれさま。梅原さんが読んで、必要なら追加ヒアリングを送ります。</p>
 <p class="note" id="donemeta"></p>
 </div>
 </div>
@@ -393,7 +393,7 @@ $("#submit").addEventListener("click", async () => {
   }
   err.hidden = true;
   const btn = $("#submit"); btn.disabled = true; btn.textContent = "送信中…";
-  const payload = Object.assign({ sentAt: new Date().toISOString() }, d);
+  const payload = Object.assign({ sentAt: new Date().toISOString(), kind: "" }, d);
   try {
     if (endpoint) {
       const body = JSON.stringify(payload);
